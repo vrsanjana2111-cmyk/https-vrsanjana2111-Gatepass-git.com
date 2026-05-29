@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Gatepass Portal</title>
+    <style>
+        :root { --primary: #2563eb; --secondary: #1e40af; --success: #16a34a; --danger: #dc2626; --bg: #f3f4f6; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 0; }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; }
+        
+        /* Cards */
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { color: #1f2937; margin-top: 0; text-align: center; }
+        
+        /* Forms */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #4b5563; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; }
+        input:focus { border-color: var(--primary); outline: none; }
+        
+        /* Buttons */
+        .btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        .btn:hover { background: var(--secondary); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        
+        /* Tabs */
+        .tabs { display: flex; margin-bottom: 15px; background: #e5e7eb; border-radius: 8px; padding: 4px; }
+        .tab { flex: 1; text-align: center; padding: 8px; cursor: pointer; border-radius: 6px; }
+        .tab.active { background: white; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        
+        /* Dashboard Items */
+        .request-item { border: 1px solid #e5e7eb; padding: 15px; border-radius: 8px; margin-bottom: 10px; background: #fafafa; }
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; }
+        .pending { background: #f59e0b; }
+        .approved { background: var(--success); }
+        .rejected { background: var(--danger); }
+        
+        /* Hide/Show */
+        .hidden { display: none; }
+        
+        /* Slip */
+        .slip { border: 2px dashed #333; padding: 20px; background: #fff; }
+        .slip-header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <!-- Initial Landing -->
+    <div class="card" id="landing">
+        <h1 style="text-align:center">🎓 Gatepass Portal</h1>
+        <p style="text-align:center">Manage your campus permissions easily.</p>
+        <button class="btn" onclick="showSection('login')">Login</button>
+        <button class="btn btn-outline" style="margin-top:10px" onclick="showSection('register')">Register New Account</button>
+    </div>
+
+    <!-- Login -->
+    <div class="card hidden" id="login">
+        <h2>Login</h2>
+        <div class="form-group">
+            <label>Select Role</label>
+            <select id="loginRole">
+                <option value="student">Student</option>
+                <option value="faculty">Faculty</option>
+                <option value="warden">Warden</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Email / USN</label>
+            <input type="text" id="loginEmail" placeholder="Enter Email or USN">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter Password">
+        </div>
+        <button class="btn" onclick="handleLogin()">Login</button>
+        <p style="text-align:center; margin-top:10px; cursor:pointer; color:blue" onclick="showSection('landing')">Back</p>
+    </div>
+
+    <!-- Student Registration -->
+    <div class="card hidden" id="register">
+        <h2>Student Registration</h2>
+        <div class="tabs">
+            <div class="tab active" id="tabStudent" onclick="switchRegTab('student')">Student</div>
+            <div class="tab" id="tabFaculty" onclick="switchRegTab('faculty')">Faculty/Warden</div>
+        </div>
+
+        <!-- Student Fields -->
+        <div id="studentFields">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>USN</label>
+                <input type="text" id="regUSN" placeholder="4NM20CS001">
+            </div>
+            <div class="form-group">
+                <label>Branch</label>
+                <select id="regBranch">
+                    <option>Computer Science</option>
+                    <option>Electronics</option>
+                    <option>Mechanical</option>
+                    <option>Civil</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Semester (1-8)</label>
+                <select id="regSem">
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                    <option>5</option><option>6</option><option>7</option><option>8</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Hostel Type</label>
+                <select id="regHostel">
+                    <option value="boys">Boys Hostel</option>
+                    <option value="girls">Girls Hostel</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Parent Phone Number</label>
+                <input type="text" id="regParentPhone" placeholder="+91xxxxxxxxxx">
+            </div>
+        </div>
+
+        <!-- Faculty/Warden Fields -->
+        <div id="facultyFields" class="hidden">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="regStaffName" placeholder="Prof. Smith">
+            </div>
+            <div class="form-group">
+                <label>Designation</label>
+                <select id="regStaffRole">
+                    <option value="faculty">Faculty</option>
+                    <option value="warden">Warden</option>
+                </select>
+            </div>
+            <div class="form-group" id="assignedSemDiv">
+                <label>Assigned Semester (For Faculty)</label>
+                <select id="regAssignedSem">
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                    <option>5</option><option>6</option><option>7</option><option>8</option>
+                </select>
+            </div>
+            <div class="form-group" id="wardenTypeDiv" class="hidden">
+                <label>Warden For (Hostel)</label>
+                <select id="regWardenType">
+                    <option value="boys">Boys Hostel</option>
+                    <option value="girls">Girls Hostel</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="regEmail" placeholder="student@college.com">
+        </div>
+        <div class="form-group">
+            <label>Phone</label>
+            <input type="text" id="regPhone" placeholder="+91xxxxxxxxxx">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Create Password">
+        </div>
+        <button class="btn" onclick="handleRegister()">Register</button>
+        <p style="text-align:center; margin-top:10px; cursor:pointer; color:blue" onclick="showSection('landing')">Back</p>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div class="card hidden" id="studentDashboard">
+        <h2 id="welcomeMsg">Welcome</h2>
+        <div class="request-item">
+            <button class="btn" onclick="showSection('applyGatepass')">Apply Gatepass (>10 Hrs)</button>
+            <button class="btn btn-outline" style="margin-top:10px" onclick="showSection('applyOutpass')">Apply Outpass (<10 Hrs)</button>
+        </div>
+        <h3>My History</h3>
+        <div id="studentHistory"></div>
+        <button class="btn" style="background:#dc2626; margin-top:20px" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Apply Form -->
+    <div class="card hidden" id="applyGatepass">
+        <h2>Apply Gatepass</h2>
+        <p style="color:green; text-align:center">Duration > 10 Hours</p>
+        <div class="form-group">
+            <label>Reason</label>
+            <textarea id="gateReason" placeholder="Family function, Medical, etc."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Out Time</label>
+            <input type="datetime-local" id="gateStart">
+        </div>
+        <div class="form-group">
+            <label>In Time</label>
+            <input type="datetime-local" id="gateEnd">
+        </div>
+        <button class="btn" onclick="submitRequest('gatepass')">Verify OTP & Submit</button>
+        <p style="text-align:center; margin-top:10px; cursor:pointer; color:blue" onclick="showSection('studentDashboard')">Back</p>
+    </div>
+
+    <div class="card hidden" id="applyOutpass">
+        <h2>Apply Outpass</h2>
+        <p style="color:orange; text-align:center">Duration < 10 Hours</p>
+        <div class="form-group">
+            <label>Reason</label>
+            <textarea id="outReason" placeholder="Market visit, Personal work..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Out Time</label>
+            <input type="datetime-local" id="outStart">
+        </div>
+        <div class="form-group">
+            <label>In Time</label>
+            <input type="datetime-local" id="outEnd">
+        </div>
+        <button class="btn" onclick="submitRequest('outpass')">Verify OTP & Submit</button>
+        <p style="text-align:center; margin-top:10px; cursor:pointer; color:blue" onclick="showSection('studentDashboard')">Back</p>
+    </div>
+
+    <!-- Authority Dashboard (Faculty/Warden) -->
+    <div class="card hidden" id="authorityDashboard">
+        <h2 id="authTitle">Dashboard</h2>
+        <div id="authorityList"></div>
+        <button class="btn" style="background:#dc2626; margin-top:20px" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Final Slip -->
+    <div class="card hidden" id="slipView">
+        <div class="slip">
+            <div class="slip-header">
+                <h3>APPROVED SLIP</h3>
+            </div>
+            <p><strong>Date:</strong> <span id="slipDate"></span></p>
+            <p><strong>Name:</strong> <span id="slipName"></span></p>
+            <p><strong>USN:</strong> <span id="slipUSN"></span></p>
+            <p><strong>Type:</strong> <span id="slipType"></span></p>
+            <p><strong>Reason:</strong> <span id="slipReason"></span></p>
+            <p><strong>Time:</strong> <span id="slipTime"></span></p>
+            <p><strong>Approved By:</strong> <span id="slipApprovers"></span></p>
+        </div>
+        <button class="btn" style="margin-top:20px" onclick="window.print()">Print Slip</button>
+        <button class="btn btn-outline" style="margin-top:10px" onclick="showSection('studentDashboard')">Close</button>
+    </div>
+</div>
+
+<script>
+    // --- DATA STORE (LocalStorage) ---
+    let users = JSON.parse(localStorage.getItem('gatepass_users')) || [];
+    let requests = JSON.parse(localStorage.getItem('gatepass_requests')) || [];
+    let currentUser = null;
+
+    // --- NAVIGATION ---
+    function showSection(id) {
+        document.querySelectorAll('.card').forEach(el => el.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function switchRegTab(role) {
+        if(role === 'student') {
+            document.getElementById('tabStudent').classList.add('active');
+            document.getElementById('tabFaculty').classList.remove('active');
+            document.getElementById('studentFields').classList.remove('hidden');
+            document.getElementById('facultyFields').classList.add('hidden');
+        } else {
+            document.getElementById('tabStudent').classList.remove('active');
+            document.getElementById

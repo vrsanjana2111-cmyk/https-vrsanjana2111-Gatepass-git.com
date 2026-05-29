@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Faculty Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Faculty Dashboard</h1>
+      <nav><a href="/logout">Logout</a></nav>
+    </header>
+    <% if (messages.error) { %>
+      <div class="alert error"><%= messages.error[0] %></div>
+    <% } %>
+    <% if (messages.success) { %>
+      <div class="alert success"><%= messages.success[0] %></div>
+    <% } %>
+    <section class="card">
+      <h2>Assigned Requests</h2>
+      <% if (passes.length === 0) { %>
+        <p>No requests currently assigned to you.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Type</th>
+              <th>Reason</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% passes.forEach(pass => { %>
+              <tr>
+                <td><%= pass.id %></td>
+                <td><%= pass.studentName %></td>
+                <td><%= pass.type %></td>
+                <td><%= pass.reason %></td>
+                <td><%= new Date(pass.fromTime).toLocaleString() %></td>
+                <td><%= new Date(pass.toTime).toLocaleString() %></td>
+                <td><%= pass.status %></td>
+                <td>
+                  <% if (pass.status === 'Pending Faculty') { %>
+                    <form method="POST" action="/faculty/action/<%= pass.id %>" class="inline-form">
+                      <button name="action" value="approve">Approve</button>
+                      <button name="action" value="reject" type="submit">Reject</button>
+                      <input name="rejectReason" placeholder="Optional reason" />
+                    </form>
+                  <% } else { %>
+                    <span>Waiting</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

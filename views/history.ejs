@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Request History</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Your Request History</h1>
+      <nav><a href="/student/dashboard">Dashboard</a> | <a href="/logout">Logout</a></nav>
+    </header>
+    <section class="card">
+      <% if (passes.length === 0) { %>
+        <p>No past requests found.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Reason</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Duration</th>
+              <th>Status</th>
+              <th>Slip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% passes.forEach(pass => { %>
+              <tr>
+                <td><%= pass.id %></td>
+                <td><%= pass.type %></td>
+                <td><%= pass.reason %></td>
+                <td><%= new Date(pass.fromTime).toLocaleString() %></td>
+                <td><%= new Date(pass.toTime).toLocaleString() %></td>
+                <td><%= pass.durationHours %> hrs</td>
+                <td><%= pass.status %></td>
+                <td><a href="/slip/<%= pass.id %>">View</a></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

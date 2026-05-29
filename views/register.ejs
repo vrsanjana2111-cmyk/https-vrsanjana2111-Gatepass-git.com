@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register - Gatepass Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    function updateForm() {
+      const role = document.getElementById('role').value;
+      document.querySelectorAll('.student-only, .faculty-only, .warden-only').forEach(section => {
+        const visible = (section.classList.contains(`${role}-only`));
+        section.style.display = visible ? 'block' : 'none';
+        section.querySelectorAll('input, select, textarea').forEach(field => {
+          field.disabled = !visible;
+        });
+      });
+    }
+    window.onload = updateForm;
+  </script>
+</head>
+<body>
+  <main class="container">
+    <h1>Register for Gatepass Portal</h1>
+    <% if (messages.error) { %>
+      <div class="alert error"><%= messages.error[0] %></div>
+    <% } %>
+    <form method="POST" action="/register" enctype="multipart/form-data" class="form-card">
+      <label>Role</label>
+      <select id="role" name="role" onchange="updateForm()" required>
+        <option value="student">Student</option>
+        <option value="faculty">Faculty</option>
+        <option value="warden">Warden</option>
+      </select>
+      <label>Name</label>
+      <input type="text" name="name" required />
+      <label>Email</label>
+      <input type="email" name="email" required />
+      <label>Password</label>
+      <input type="password" name="password" required />
+      <label>Phone</label>
+      <input type="tel" name="phone" required />
+
+      <div class="student-only">
+        <label>Branch</label>
+        <input type="text" name="branch" />
+        <label>USN</label>
+        <input type="text" name="usn" />
+        <label>Semester</label>
+        <input type="text" name="semester" />
+        <label>Parent/Guardian Phone</label>
+        <input type="tel" name="parentPhone" />
+        <label>Gender</label>
+        <select name="gender">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <label>Hostel Type</label>
+        <select name="hostelType">
+          <option value="Boys">Boys</option>
+          <option value="Girls">Girls</option>
+        </select>
+        <label>Photo</label>
+        <input type="file" name="photo" accept="image/*" />
+      </div>
+
+      <div class="faculty-only" style="display: none;">
+        <label>Assigned Semester</label>
+        <input type="text" name="assignedSemester" placeholder="e.g. 5" disabled />
+      </div>
+
+      <div class="warden-only" style="display: none;">
+        <label>Assigned Semester</label>
+        <input type="text" name="assignedSemester" placeholder="e.g. 5" disabled />
+        <label>Hostel Type</label>
+        <select name="assignedHostelType" disabled>
+          <option value="Boys">Boys</option>
+          <option value="Girls">Girls</option>
+        </select>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/login">Login here</a>.</p>
+  </main>
+</body>
+</html>

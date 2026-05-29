@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Apply for Gatepass / Outpass</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Apply for Gatepass / Outpass</h1>
+      <nav><a href="/student/dashboard">Dashboard</a> | <a href="/logout">Logout</a></nav>
+    </header>
+    <% if (messages.error) { %>
+      <div class="alert error"><%= messages.error[0] %></div>
+    <% } %>
+    <form method="POST" action="/student/apply" class="form-card">
+      <label>Reason</label>
+      <textarea name="reason" rows="4" required></textarea>
+      <label>From</label>
+      <input type="datetime-local" name="fromTime" required />
+      <label>To</label>
+      <input type="datetime-local" name="toTime" required />
+      <button type="submit">Submit Request</button>
+    </form>
+  </main>
+</body>
+</html>

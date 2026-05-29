@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - Gatepass Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Gatepass Portal Login</h1>
+    <% if (messages.error) { %>
+      <div class="alert error"><%= messages.error[0] %></div>
+    <% } %>
+    <% if (messages.success) { %>
+      <div class="alert success"><%= messages.success[0] %></div>
+    <% } %>
+    <form method="POST" action="/login" class="form-card">
+      <label>Email</label>
+      <input type="email" name="email" required />
+      <label>Password</label>
+      <input type="password" name="password" required />
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="/register">Register here</a>.</p>
+  </main>
+</body>
+</html>

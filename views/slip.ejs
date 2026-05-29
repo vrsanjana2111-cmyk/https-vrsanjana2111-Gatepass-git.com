@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Approval Slip</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Approval Slip</h1>
+      <nav><a href="/">Home</a> | <a href="/logout">Logout</a></nav>
+    </header>
+    <section class="card">
+      <h2><%= pass.type %> Request Summary</h2>
+      <% if (pass.status === 'Approved') { %>
+        <p class="status-approved">This request has been approved.</p>
+      <% } else if (pass.status === 'Rejected') { %>
+        <p class="status-rejected">This request has been rejected.</p>
+      <% } else { %>
+        <p class="status-pending">This request is still pending approval.</p>
+      <% } %>
+      <p><strong>Student:</strong> <%= pass.studentName %></p>
+      <p><strong>Email:</strong> <%= pass.studentEmail %></p>
+      <p><strong>Reason:</strong> <%= pass.reason %></p>
+      <p><strong>From:</strong> <%= new Date(pass.fromTime).toLocaleString() %></p>
+      <p><strong>To:</strong> <%= new Date(pass.toTime).toLocaleString() %></p>
+      <p><strong>Duration:</strong> <%= pass.durationHours %> hrs</p>
+      <p><strong>Faculty Approved By:</strong> <%= pass.facultyName || 'N/A' %></p>
+      <p><strong>Warden Approved By:</strong> <%= pass.wardenName || 'N/A' %></p>
+      <p><strong>Status:</strong> <%= pass.status %></p>
+      <% if (pass.rejectReason) { %>
+        <p><strong>Reject Reason:</strong> <%= pass.rejectReason %></p>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

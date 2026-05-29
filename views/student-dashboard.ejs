@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Welcome, <%= user.name %></h1>
+      <nav><a href="/logout">Logout</a></nav>
+    </header>
+    <% if (messages.error) { %>
+      <div class="alert error"><%= messages.error[0] %></div>
+    <% } %>
+    <% if (messages.success) { %>
+      <div class="alert success"><%= messages.success[0] %></div>
+    <% } %>
+    <% if (messages.info) { %>
+      <div class="alert info"><%= messages.info[0] %></div>
+    <% } %>
+    <section class="card">
+      <h2>Student Actions</h2>
+      <ul>
+        <li><a class="button" href="/student/apply">Apply for Gatepass / Outpass</a></li>
+        <li><a class="button secondary" href="/student/history">View Request History</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
